@@ -7,8 +7,8 @@ export function Experience() {
     <Section
       id="experience"
       eyebrow="Experience"
-      title="Professional experience across IT support, systems support, and technical projects."
-      description="A clear timeline focused on user support, Windows infrastructure, Microsoft 365, networking, remote technical support, monitoring, and practical web systems work."
+      title="Professional experience across information security, IT governance, and enterprise systems administration."
+      description="Over a decade of experience in IT infrastructure, systems administration, networking, and technical operations, with a current focus on cybersecurity, cloud security, identity governance, and enterprise IT."
     >
       <div className={`reveal relative space-y-6 ${ds.timelineLine}`}>
         {experienceItems.map((item, index) => (

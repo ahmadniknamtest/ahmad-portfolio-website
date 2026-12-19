@@ -152,6 +152,24 @@ export const projects = [
 
 export const experienceItems = [
   {
+    role: "Information Security and IT Systems Administrator",
+    company: "ASI Engineering · Permanent Full-time",
+    location: "Regina, Saskatchewan, Canada · On-site",
+    period: "Nov 2026 – Present",
+    summary:
+      "Responsible for information security, IT systems administration, cloud security, and IT governance across ASI Engineering and ASI Software, with a focus on cybersecurity maturity, operational resilience, and secure enterprise infrastructure.",
+    highlights: [
+      "Support security policies, risk management, assessments, access reviews, remediation, compliance readiness, and organizational governance guided by Zero Trust and Least Privilege.",
+      "Administer Microsoft Azure, Microsoft Entra ID, Azure RBAC, Azure Key Vault, secrets management, and cloud resource security.",
+      "Manage identity and application access governance, including MFA, SSO, Enterprise Applications, App Registrations, Service Principals, and API permissions, and support privileged access, Conditional Access, and emergency access initiatives.",
+      "Support endpoint protection, threat prevention, and device security initiatives involving Microsoft Defender, Microsoft Intune, Apple Business Manager, MDM, and device compliance.",
+      "Administer Microsoft 365, including SharePoint Online, Exchange Online, Microsoft Teams, Power Apps, Power Automate, and Dataverse, with a focus on permissions, information governance, and business process automation.",
+      "Develop administrative automation and governance workflows using PowerShell, Microsoft Graph API, Microsoft Graph PowerShell, and PnP PowerShell.",
+      "Support GitHub authentication hardening, repository access governance, account security, and enterprise security assessments.",
+      "Support enterprise IT infrastructure, centralized governance platforms, approval workflows, and operational improvements, and collaborate with executive leadership on security strategy, governance frameworks, and cybersecurity roadmaps."
+    ]
+  },
+  {
     role: "IT Systems Support Specialist",
     company: "University of Regina · Permanent Part-time",
     location: "Regina, Saskatchewan, Canada · Hybrid",
