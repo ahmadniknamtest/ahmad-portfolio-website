@@ -3,7 +3,6 @@ export const navItems = [
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
-  { label: "Web Services", href: "#web-services" },
   { label: "Contact", href: "#contact" }
 ];
 
@@ -11,142 +10,253 @@ export const profileLinks = {
   linkedin: "https://www.linkedin.com/in/ahmad-niknam/",
   github: "https://github.com/AhmadNiknam",
   email: "mailto:contact@ahmadniknam.com",
-  resumeRequest: "mailto:contact@ahmadniknam.com?subject=Resume%20Request%20-%20Ahmad%20Niknam",
   emailLabel: "contact@ahmadniknam.com"
 };
 
-export const heroEyebrow = "PERSONAL IT PORTFOLIO & WEB SERVICES";
+export const heroEyebrow = "INFORMATION SECURITY · IT GOVERNANCE · ENTERPRISE SYSTEMS";
 
 /** Line breaks tuned for the Hero headline layout */
 export const heroHeadlineLines = [
-  "IT Support, Systems Support,",
-  "and Technical Projects"
+  "Enterprise Cybersecurity,",
+  "Identity Governance, and",
+  "IT Systems Administration"
 ] as const;
 
 export const heroBadges = [
   "AZ-104 Certified",
-  "Microsoft 365",
-  "Network & Systems Support"
-];
+  "Microsoft Entra ID & M365",
+  "Zero Trust & Least Privilege"
+] as const;
 
 export const heroProfileImageSrc = "/profile-ahmad-2026-v2.jpg";
 
 export const heroCard = {
   name: "Ahmad Niknam",
-  role: "IT Support | Systems Support",
-  location: "Regina, SK",
-  availability: "Available for opportunities"
+  role: "Information Security & IT Systems Administrator",
+  company: "ASI Engineering",
+  location: "Regina, Saskatchewan",
+  statusLabel: "Microsoft Certified · AZ-104"
 } as const;
 
+export const aboutHighlights = [
+  {
+    code: "01",
+    maturity: "Current Focus",
+    title: "Information Security & Governance",
+    description:
+      "Supporting security policies, risk assessments, access reviews, remediation tracking, and compliance readiness guided by Zero Trust and Least Privilege principles."
+  },
+  {
+    code: "02",
+    maturity: "Current Focus",
+    title: "Cloud, Identity & M365 Security",
+    description:
+      "Administering Microsoft Azure, Entra ID, Azure RBAC, Key Vault, SharePoint Online, Exchange Online, Teams, and Power Platform with a governance-first mindset."
+  },
+  {
+    code: "03",
+    maturity: "Established Expertise",
+    title: "Enterprise Infrastructure & Operations",
+    description:
+      "Over 10 years supporting Windows Server, Active Directory, DNS/DHCP, VPN, networking, monitoring, and multi-site enterprise technical operations."
+  },
+  {
+    code: "04",
+    maturity: "Ongoing Initiatives",
+    title: "Endpoint, Automation & Access Maturity",
+    description:
+      "Building PowerShell and Microsoft Graph governance automation while supporting Defender, Intune, MDM compliance, Conditional Access, and GitHub access hardening initiatives."
+  }
+] as const;
+
 export const supportingCredentials = [
+  {
+    title: "Microsoft Certified: Azure Administrator Associate (AZ-104)",
+    issuer: "Microsoft",
+    issued: "Certified",
+    description:
+      "Validated administration across Azure identity, governance, storage, compute, virtual networking, and monitoring."
+  },
   {
     title: "WES-Verified Academic Credentials",
     issuer: "World Education Services (WES)",
     issued: "May 2026",
-    label: "Verified International Academic Qualifications",
     description:
       "Bachelor’s and Master’s academic credentials completed internationally and verified by World Education Services for Canadian credential recognition."
   }
 ] as const;
 
-export const skillGroups = [
+export type SkillGroup = {
+  title: string;
+  icon: "sec" | "iam" | "m365" | "inf" | "aut" | "end";
+  code: string;
+  maturity: "Core Expertise" | "Current Focus" | "Developing Initiatives";
+  summary: string;
+  skills: string[];
+};
+
+export const skillGroups: SkillGroup[] = [
   {
-    title: "Cloud / Azure",
-    icon: "AZ",
-    summary: "Microsoft cloud administration and support across Azure, Microsoft 365, and endpoint services.",
+    title: "Information Security and Governance",
+    icon: "sec",
+    code: "SEC",
+    maturity: "Current Focus",
+    summary:
+      "Security posture, access governance, and risk-informed practices aligned with Zero Trust and Least Privilege.",
     skills: [
-      "Microsoft Certified: Azure Administrator Associate (AZ-104)",
-      "Microsoft Azure",
-      "Microsoft 365",
-      "Intune",
-      "Identity"
+      "Security Policies & Standards",
+      "Risk Assessments & Remediation",
+      "Access Reviews & Governance",
+      "Zero Trust & Least Privilege",
+      "Compliance Readiness",
+      "GitHub Access Governance"
     ]
   },
   {
-    title: "Infrastructure",
-    icon: "INF",
-    summary: "Core server and directory services that keep business systems available.",
-    skills: ["Windows Server", "Active Directory", "DNS / DHCP", "Virtualization", "Backup"]
-  },
-  {
-    title: "Networking",
-    icon: "NET",
-    summary: "Structured troubleshooting across connectivity, segmentation, and access paths.",
-    skills: ["Network & Systems Support", "VPN", "Routing", "Switching", "Connectivity"]
-  },
-  {
-    title: "Operations & ITSM Tools",
-    icon: "OPS",
-    summary: "Service-focused habits for IT support, incidents, users, monitoring, and handoffs.",
+    title: "Identity and Cloud Security",
+    icon: "iam",
+    code: "IAM",
+    maturity: "Current Focus",
+    summary:
+      "Cloud identity and resource security administration across Microsoft Azure and Microsoft Entra ID.",
     skills: [
-      "IT Support",
-      "Troubleshooting",
-      "Documentation",
-      "Freshservice",
-      "Jira",
-      "PRTG",
-      "ServiceNow familiarity"
+      "Microsoft Azure (AZ-104)",
+      "Microsoft Entra ID",
+      "Azure RBAC & Key Vault",
+      "MFA, SSO & App Registrations",
+      "Enterprise Apps & Service Principals",
+      "Conditional & Privileged Access initiatives"
     ]
   },
   {
-    title: "Automation",
-    icon: "PS",
-    summary: "Lightweight automation and reporting for repeatable support workflows.",
-    skills: ["PowerShell Automation", "Microsoft Graph", "GitHub Actions", "Reporting"]
+    title: "Microsoft 365 and Platform Governance",
+    icon: "m365",
+    code: "M36",
+    maturity: "Current Focus",
+    summary:
+      "Permissions, information governance, and structured administration across Microsoft 365 workloads.",
+    skills: [
+      "SharePoint Online Governance",
+      "Exchange Online & Teams",
+      "Power Apps & Power Automate",
+      "Dataverse Governance",
+      "Role & Permission Reviews",
+      "Administrative Documentation"
+    ]
   },
   {
-    title: "Web Systems Projects",
-    icon: "WEB",
-    summary: "Practical portal and deployment support where IT operations, documentation, and secure workflows matter.",
-    skills: ["Next.js", "Supabase", "Vercel", "GitHub", "Admin Workflow"]
+    title: "Enterprise Infrastructure and Networking",
+    icon: "inf",
+    code: "INF",
+    maturity: "Core Expertise",
+    summary:
+      "Over a decade of foundational experience keeping enterprise servers, directories, and networks resilient.",
+    skills: [
+      "Windows Server & Active Directory",
+      "DNS, DHCP & Core Services",
+      "VPN, Routing & Switching",
+      "Virtualization & Backup",
+      "PRTG Monitoring & Alerting",
+      "Multi-Site IT Operations"
+    ]
+  },
+  {
+    title: "Security and IT Automation",
+    icon: "aut",
+    code: "AUT",
+    maturity: "Core Expertise",
+    summary:
+      "Repeatable PowerShell reporting, Graph API workflows, and secure deployment practices for web systems.",
+    skills: [
+      "PowerShell & Graph API",
+      "Microsoft Graph & PnP PowerShell",
+      "GitHub Actions & Version Control",
+      "Read-Only Audit Reporting",
+      "Next.js, Vercel & Supabase",
+      "Freshservice, Jira & ServiceNow familiarity"
+    ]
+  },
+  {
+    title: "Endpoint Security and Management Initiatives",
+    icon: "end",
+    code: "END",
+    maturity: "Developing Initiatives",
+    summary:
+      "Supporting endpoint protection, device management, and baseline compliance across enterprise fleets.",
+    skills: [
+      "Microsoft Defender initiatives",
+      "Microsoft Intune",
+      "Apple Business Manager",
+      "MDM & Device Compliance",
+      "Endpoint Hardening Support",
+      "Operational Security Readiness"
+    ]
   }
 ];
 
-export const projects = [
+export type PortfolioProject = {
+  title: string;
+  date?: string;
+  associatedWith?: string;
+  status?: string;
+  purpose: string;
+  implementation: string;
+  impact: string;
+  tags: string[];
+  githubUrl?: string;
+  repoNote?: string;
+};
+
+export const projects: PortfolioProject[] = [
   {
-    title: "Research Group Web Systems Support",
-    date: "Feb 2026 - Present",
-    associatedWith: "University of Regina",
-    status: "In Progress",
-    description:
-      "Ongoing web systems support for University of Regina research group websites, forms, and deployment workflows.",
+    title: "M365 Read-Only Audit Toolkit",
+    status: "Security & Governance",
+    purpose:
+      "Enable safe, read-only visibility into Microsoft 365 tenant posture for user inventory, sign-in methods, licensing, and directory role reviews.",
+    implementation:
+      "Built with PowerShell and Microsoft Graph using non-destructive read-only queries and structured exportable reporting.",
     impact:
-      "Strengthens online presence, improves form-based submissions and administrative workflows, and supports reliable deployment and troubleshooting.",
-    contribution:
-      "Work includes website maintenance, web form development, GitHub and Vercel configuration, deployment support, and technical documentation.",
-    tags: [
-      "Next.js",
-      "React",
-      "GitHub",
-      "Vercel",
-      "Web Forms",
-      "Documentation",
-      "Technical Coordination"
-    ]
+      "Supports least-privilege and periodic access review workflows without modifying tenant configuration.",
+    tags: ["PowerShell", "Microsoft Graph", "Entra ID", "Governance"],
+    githubUrl: "https://github.com/AhmadNiknam"
   },
   {
     title: "Server Health Sentinel",
-    description:
-      "Hybrid server health check automation for on-prem and Azure environments using PowerShell. Provides readiness scoring, risk indicators, and HTML/CSV reporting.",
-    impact: "Improves visibility into server readiness, service risk, and maintenance priorities.",
-    tags: ["PowerShell", "Azure VM", "Windows Server"],
+    status: "Operational Resilience",
+    purpose:
+      "Standardize health and readiness checks across hybrid on-premises and Azure server environments.",
+    implementation:
+      "Automated PowerShell assessment script generating readiness scoring, risk indicators, and structured HTML/CSV reports.",
+    impact:
+      "Improves operational visibility into server readiness, service risk, and maintenance prioritization.",
+    tags: ["PowerShell", "Azure VM", "Windows Server", "Reporting"],
     githubUrl: "https://github.com/AhmadNiknam"
   },
   {
     title: "Hybrid Network Correlator",
-    description:
-      "Network incident correlation tool for Azure and on-prem systems with evidence-based ranking and alert workflows.",
-    impact: "Connects scattered troubleshooting signals into clearer incident evidence.",
-    tags: ["Azure Monitor", "PowerShell", "JSON"],
+    status: "Incident Visibility",
+    purpose:
+      "Consolidate fragmented network troubleshooting signals across Azure and on-premises infrastructure.",
+    implementation:
+      "PowerShell and JSON-based correlation utility featuring evidence-based ranking and structured alert workflows.",
+    impact:
+      "Connects scattered diagnostic signals into clearer, repeatable incident evidence for investigation.",
+    tags: ["Azure Monitor", "PowerShell", "JSON", "Networking"],
     githubUrl: "https://github.com/AhmadNiknam"
   },
   {
-    title: "M365 Read-Only Audit Toolkit",
-    description:
-      "Microsoft 365 reporting toolkit using Microsoft Graph for user inventory, sign-in methods, licenses, and directory roles.",
-    impact: "Helps administrators review tenant posture with read-only reporting and clear exports.",
-    tags: ["PowerShell", "Microsoft Graph"],
-    githubUrl: "https://github.com/AhmadNiknam"
+    title: "Research Group Web Systems Support",
+    date: "Feb 2026 – Present",
+    associatedWith: "University of Regina",
+    status: "Ongoing",
+    purpose:
+      "Support reliable publishing, form-based submissions, and administrative continuity for three University of Regina research groups.",
+    implementation:
+      "Ongoing website maintenance, web form development, GitHub and Vercel configuration, deployment troubleshooting, and continuity documentation.",
+    impact:
+      "Maintains organized, documented web delivery and dependable administrative workflows.",
+    tags: ["Next.js", "React", "GitHub", "Vercel", "Documentation"],
+    repoNote: "Institutional web systems — repository not public."
   }
 ];
 
@@ -252,3 +362,60 @@ export const experienceItems = [
   }
 ];
 
+/**
+ * Preserved (unmounted) data for the legacy WebDesignServices component and /samples/* demos.
+ * Not rendered on the public homepage.
+ */
+export const serviceAudiences = [
+  {
+    title: "IT Professionals",
+    description:
+      "Technical profile, certifications, projects, GitHub or LinkedIn links, and contact information.",
+    actionLabel: "View IT Demo",
+    href: "/samples/it-professional-portfolio"
+  },
+  {
+    title: "Students & Researchers",
+    description:
+      "Education, research work, publications, academic projects, thesis topic, and professional contact details.",
+    actionLabel: "View Researcher Demo",
+    href: "/samples/graduate-researcher-portfolio"
+  },
+  {
+    title: "Job Seekers & Newcomers",
+    description:
+      "Canadian-style professional summary, transferable skills, selected experience, projects, and LinkedIn connection.",
+    actionLabel: "View Career Demo",
+    href: "/samples/newcomer-career-portfolio"
+  },
+  {
+    title: "Project Managers & Consultants",
+    description:
+      "Services, certifications, case studies, tools, project outcomes, and inquiry call to action.",
+    actionLabel: "View Consultant Demo",
+    href: "/samples/project-manager-consultant-portfolio"
+  }
+] as const;
+
+export const serviceProcessSteps = [
+  {
+    title: "Discovery",
+    description:
+      "Understand goals, audience, background, and the right structure for the portfolio website."
+  },
+  {
+    title: "Content Structure",
+    description:
+      "Organize core sections such as About, Skills, Projects, Services, Experience, and Contact."
+  },
+  {
+    title: "Design & Build",
+    description:
+      "Build a clean, responsive, accessible site with understated visual polish and strong performance."
+  },
+  {
+    title: "Review & Publish",
+    description:
+      "Test across screen sizes, review copy accuracy, and prepare deployment and LinkedIn sharing."
+  }
+] as const;

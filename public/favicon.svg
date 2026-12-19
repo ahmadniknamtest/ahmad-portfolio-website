@@ -1,25 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AN">
   <defs>
-    <linearGradient id="background" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0f172a" />
-      <stop offset="1" stop-color="#1d4ed8" />
-    </linearGradient>
-    <linearGradient id="accent" x1="18" y1="12" x2="48" y2="54" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#38bdf8" />
-      <stop offset="1" stop-color="#ffffff" />
+    <linearGradient id="bg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0b1120" />
+      <stop offset="0.55" stop-color="#151e2d" />
+      <stop offset="1" stop-color="#263548" />
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#background)" />
-  <circle cx="50" cy="14" r="10" fill="#38bdf8" opacity="0.22" />
-  <circle cx="14" cy="52" r="13" fill="#ffffff" opacity="0.1" />
+  <rect width="64" height="64" rx="14" fill="url(#bg)" />
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#65bfaf" stroke-opacity="0.38" stroke-width="2" />
   <text
     x="32"
     y="40"
-    fill="url(#accent)"
+    fill="#65bfaf"
     font-family="Inter, Segoe UI, Arial, sans-serif"
-    font-size="24"
-    font-weight="800"
-    letter-spacing="-1.5"
+    font-size="23"
+    font-weight="700"
+    letter-spacing="-1"
     text-anchor="middle"
   >AN</text>
 </svg>

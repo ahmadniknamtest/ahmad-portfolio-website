@@ -6,63 +6,96 @@ export function Projects() {
   return (
     <Section
       id="projects"
-      eyebrow="Projects"
-      title="Portfolio projects built around IT support, operations, and secure web systems."
-      description="Focused automation, reporting, and web systems projects that demonstrate PowerShell, Azure, Microsoft 365, troubleshooting judgment, and secure deployment support."
+      surface="light"
+      eyebrow="Technical Case Studies"
+      title="Automation, audit tooling, and resilient web systems."
+      description="Selected technical projects structured around purpose, implementation, operational outcome, and technology stack—without fabricated metrics or confidential infrastructure details."
     >
-      <div className="reveal grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+      <div className="reveal grid items-stretch gap-6 md:grid-cols-2 lg:gap-7">
         {projects.map((project, index) => (
           <article
             key={project.title}
-            className={`${ds.card} group relative flex min-h-[22rem] flex-col overflow-hidden rounded-[var(--ds-radius-card)] ${ds.cardInteractive}`}
+            className={`${ds.card} group relative flex h-full flex-col overflow-hidden ${ds.cardInteractive}`}
           >
             <div
-              className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-gradient-to-br from-teal-100/50 via-cyan-50/30 to-transparent opacity-70 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
-              aria-hidden
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#263548] via-[#256e64] to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-100"
+              aria-hidden="true"
             />
-            <div
-              className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-teal-400/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-              aria-hidden
-            />
-            <div className="relative mb-6 flex items-center justify-between gap-3">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div className={ds.iconPlate}>0{index + 1}</div>
-              <span className={`${ds.chip} ${ds.chipDense}`}>{project.status ?? "Portfolio project"}</span>
+              <span className={`${ds.chipTeal} ${ds.chipDense}`}>
+                {project.status ?? "Case Study"}
+              </span>
             </div>
-            <h3 className="relative text-xl font-semibold tracking-tight text-[var(--ds-color-heading)] sm:text-[1.35rem]">
+
+            <h3 className="text-xl font-semibold tracking-[-0.02em] text-[var(--ds-color-heading)] sm:text-[1.26rem]">
               {project.title}
             </h3>
-            {(project.date || project.associatedWith) ? (
-              <p className="relative mt-2 text-sm font-semibold text-slate-500">
+
+            {project.date || project.associatedWith ? (
+              <p className="mt-1.5 font-mono text-xs font-medium text-[#64748b]">
                 {[project.date, project.associatedWith].filter(Boolean).join(" · ")}
               </p>
             ) : null}
-            <p className="relative mt-4 leading-[1.7] text-[var(--ds-color-muted)]">{project.description}</p>
-            <p className={`${ds.insetSurface} relative mt-5`}>{project.impact}</p>
-            {project.contribution ? (
-              <p className="relative mt-4 text-sm leading-[1.7] text-[var(--ds-color-muted)]">
-                {project.contribution}
-              </p>
-            ) : null}
-            <div className="relative mt-6 flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
-                <span key={tag} className={ds.tag}>
-                  {tag}
-                </span>
-              ))}
+
+            <dl className="mt-5 space-y-3.5 text-sm leading-6">
+              <div>
+                <dt className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.13em] text-[#64748b]">
+                  Project Purpose
+                </dt>
+                <dd className="mt-1 text-[0.93rem] text-[var(--ds-color-muted)]">
+                  {project.purpose}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.13em] text-[#64748b]">
+                  Technical Implementation
+                </dt>
+                <dd className="mt-1 text-[0.93rem] text-[var(--ds-color-muted)]">
+                  {project.implementation}
+                </dd>
+              </div>
+            </dl>
+
+            <div className={`${ds.insetSurface} mt-5`}>
+              <span className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.13em] text-[#256e64]">
+                Operational Outcome
+              </span>
+              <p className="mt-1 text-sm leading-6 text-[#151e2d]">{project.impact}</p>
             </div>
-            {project.githubUrl ? (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${ds.btnPrimary} relative mt-auto w-fit`}
-              >
-                View on GitHub
-                <span aria-hidden="true" className="ml-1.5 font-normal">
-                  →
-                </span>
-              </a>
-            ) : null}
+
+            <div className="mb-6 mt-5">
+              <p className="mb-2 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.13em] text-[#64748b]">
+                Technology Stack
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {project.tags.map((tag) => (
+                  <span key={tag} className={ds.tag}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-auto border-t border-[#d8e0ea]/80 pt-5">
+              {project.githubUrl ? (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={ds.btnPrimary}
+                >
+                  View Repository on GitHub
+                  <span aria-hidden="true" className="ml-1.5 font-normal">
+                    →
+                  </span>
+                </a>
+              ) : (
+                <p className="font-mono text-xs font-medium text-[#64748b]">
+                  {project.repoNote ?? "Internal / non-public repository."}
+                </p>
+              )}
+            </div>
           </article>
         ))}
       </div>

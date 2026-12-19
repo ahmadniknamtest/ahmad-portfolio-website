@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Ahmad Niknam - IT Support Specialist and Azure Administrator";
+export const alt = "Ahmad Niknam — Information Security and IT Systems Administrator";
 export const contentType = "image/png";
 export const size = {
   width: 1200,
@@ -18,11 +18,11 @@ export default function OpenGraphImage() {
           alignItems: "center",
           justifyContent: "center",
           background:
-            "radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.34), transparent 260px), radial-gradient(circle at 86% 24%, rgba(96, 165, 250, 0.32), transparent 300px), linear-gradient(135deg, #0f172a 0%, #172554 54%, #1d4ed8 100%)",
-          color: "#ffffff",
+            "radial-gradient(circle at 80% 24%, rgba(38, 53, 72, 0.55), transparent 380px), radial-gradient(circle at 18% 82%, rgba(101, 191, 175, 0.14), transparent 320px), linear-gradient(135deg, #0b1120 0%, #151e2d 62%, #263548 100%)",
+          color: "#f1f5f9",
           fontFamily:
             'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-          padding: 72
+          padding: 64
         }}
       >
         <div
@@ -32,77 +32,96 @@ export default function OpenGraphImage() {
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            border: "1px solid rgba(255, 255, 255, 0.18)",
-            borderRadius: 42,
-            background: "rgba(15, 23, 42, 0.58)",
-            boxShadow: "0 28px 80px rgba(2, 6, 23, 0.35)",
-            padding: 64
+            border: "1px solid rgba(38, 53, 72, 0.9)",
+            borderRadius: 24,
+            background: "rgba(21, 30, 45, 0.78)",
+            padding: 60
           }}
         >
           <div
             style={{
               display: "flex",
               alignItems: "center",
-              gap: 24,
-              color: "#bae6fd",
-              fontSize: 28,
-              fontWeight: 700,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase"
+              justifyContent: "space-between"
             }}
           >
             <div
               style={{
-                width: 72,
-                height: 72,
                 display: "flex",
                 alignItems: "center",
-                justifyContent: "center",
-                borderRadius: 20,
-                background: "linear-gradient(135deg, #38bdf8 0%, #ffffff 100%)",
-                color: "#0f172a",
-                fontSize: 31,
-                fontWeight: 900,
-                letterSpacing: "-0.06em"
+                gap: 20,
+                color: "#65bfaf",
+                fontSize: 21,
+                fontWeight: 600,
+                letterSpacing: "0.1em",
+                textTransform: "uppercase"
               }}
             >
-              AN
+              <div
+                style={{
+                  width: 56,
+                  height: 56,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  borderRadius: 12,
+                  background: "#0b1120",
+                  border: "1px solid rgba(101, 191, 175, 0.45)",
+                  color: "#65bfaf",
+                  fontSize: 23,
+                  fontWeight: 700
+                }}
+              >
+                AN
+              </div>
+              Regina, Saskatchewan · AZ-104
             </div>
-            Regina, Saskatchewan
-          </div>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
             <div
               style={{
-                color: "#ffffff",
-                fontSize: 94,
-                fontWeight: 900,
-                letterSpacing: "-0.055em",
-                lineHeight: 0.96
+                color: "#94a3b8",
+                fontSize: 20,
+                fontWeight: 500
+              }}
+            >
+              ahmadniknam.com
+            </div>
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+            <div
+              style={{
+                color: "#f1f5f9",
+                fontSize: 82,
+                fontWeight: 700,
+                letterSpacing: "-0.04em",
+                lineHeight: 1.0
               }}
             >
               Ahmad Niknam
             </div>
             <div
               style={{
-                color: "#bfdbfe",
-                fontSize: 42,
-                fontWeight: 650,
-                letterSpacing: "-0.025em"
+                color: "#65bfaf",
+                fontSize: 33,
+                fontWeight: 600,
+                letterSpacing: "-0.015em"
               }}
             >
-              IT Support Specialist | Azure Administrator
+              Information Security &amp; IT Systems Administrator
             </div>
           </div>
 
           <div
             style={{
-              color: "#e0f2fe",
-              fontSize: 34,
-              fontWeight: 700
+              display: "flex",
+              alignItems: "center",
+              gap: 16,
+              color: "#cbd5e1",
+              fontSize: 23,
+              fontWeight: 500
             }}
           >
-            Windows Server · Microsoft 365 · PowerShell Automation
+            Azure · Entra ID · IT Governance · Zero Trust · PowerShell Automation
           </div>
         </div>
       </div>

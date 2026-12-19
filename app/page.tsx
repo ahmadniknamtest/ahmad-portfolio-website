@@ -6,7 +6,6 @@ import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
 import { Projects } from "@/components/projects";
 import { Skills } from "@/components/skills";
-import { WebDesignServices } from "@/components/web-design-services";
 
 export default function Home() {
   return (
@@ -18,7 +17,6 @@ export default function Home() {
         <Skills />
         <Projects />
         <Experience />
-        <WebDesignServices />
         <Contact />
       </main>
       <Footer />
