@@ -3,7 +3,6 @@ export const navItems = [
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
-  { label: "Web Services", href: "#web-services" },
   { label: "Contact", href: "#contact" }
 ];
 
@@ -11,200 +10,412 @@ export const profileLinks = {
   linkedin: "https://www.linkedin.com/in/ahmad-niknam/",
   github: "https://github.com/AhmadNiknam",
   email: "mailto:contact@ahmadniknam.com",
-  resumeRequest: "mailto:contact@ahmadniknam.com?subject=Resume%20Request%20-%20Ahmad%20Niknam",
   emailLabel: "contact@ahmadniknam.com"
 };
 
-export const heroEyebrow = "PERSONAL IT PORTFOLIO & WEB SERVICES";
+export const heroEyebrow = "INFORMATION SECURITY · IT GOVERNANCE · ENTERPRISE SYSTEMS";
 
 /** Line breaks tuned for the Hero headline layout */
 export const heroHeadlineLines = [
-  "IT Support, Systems Support,",
-  "and Technical Projects"
+  "Enterprise Cybersecurity,",
+  "Identity Governance, and",
+  "IT Systems Administration"
 ] as const;
 
 export const heroBadges = [
   "AZ-104 Certified",
-  "Microsoft 365",
-  "Network & Systems Support"
-];
+  "Microsoft Entra ID & M365",
+  "Zero Trust & Least Privilege"
+] as const;
 
 export const heroProfileImageSrc = "/profile-ahmad-2026-v2.jpg";
 
 export const heroCard = {
   name: "Ahmad Niknam",
-  role: "IT Support | Systems Support",
-  location: "Regina, SK",
-  availability: "Available for opportunities"
+  role: "Information Security & IT Systems Administrator",
+  company: "ASI Engineering",
+  location: "Regina, Saskatchewan",
+  statusLabel: "Microsoft Certified · AZ-104"
 } as const;
 
+export const aboutHighlights = [
+  {
+    code: "01",
+    maturity: "Current Focus",
+    title: "Information Security & Governance",
+    description:
+      "Supporting security policies, risk assessments, access reviews, remediation tracking, and compliance readiness guided by Zero Trust and Least Privilege principles."
+  },
+  {
+    code: "02",
+    maturity: "Current Focus",
+    title: "Cloud, Identity & M365 Security",
+    description:
+      "Administering Microsoft Azure, Entra ID, Azure RBAC, Key Vault, SharePoint Online, Exchange Online, Teams, and Power Platform with a governance-first mindset."
+  },
+  {
+    code: "03",
+    maturity: "Established Expertise",
+    title: "Enterprise Infrastructure & Operations",
+    description:
+      "Over 10 years supporting Windows Server, Active Directory, DNS/DHCP, VPN, networking, monitoring, and multi-site enterprise technical operations."
+  },
+  {
+    code: "04",
+    maturity: "Ongoing Initiatives",
+    title: "Endpoint, Automation & Access Maturity",
+    description:
+      "Building PowerShell and Microsoft Graph governance automation while supporting Defender, Intune, MDM compliance, Conditional Access, and GitHub access hardening initiatives."
+  }
+] as const;
+
 export const supportingCredentials = [
+  {
+    title: "Microsoft Certified: Azure Administrator Associate (AZ-104)",
+    issuer: "Microsoft",
+    issued: "Certified",
+    description:
+      "Validated administration across Azure identity, governance, storage, compute, virtual networking, and monitoring."
+  },
   {
     title: "WES-Verified Academic Credentials",
     issuer: "World Education Services (WES)",
     issued: "May 2026",
-    label: "Verified International Academic Qualifications",
     description:
       "Bachelor’s and Master’s academic credentials completed internationally and verified by World Education Services for Canadian credential recognition."
   }
 ] as const;
 
-export const skillGroups = [
+export type SkillGroup = {
+  title: string;
+  icon: "sec" | "iam" | "m365" | "inf" | "aut" | "end";
+  code: string;
+  maturity: "Core Expertise" | "Current Focus" | "Developing Initiatives";
+  summary: string;
+  skills: string[];
+};
+
+export const skillGroups: SkillGroup[] = [
   {
-    title: "Cloud / Azure",
-    icon: "AZ",
-    summary: "Microsoft cloud administration and support across Azure, Microsoft 365, and endpoint services.",
+    title: "Information Security and Governance",
+    icon: "sec",
+    code: "SEC",
+    maturity: "Current Focus",
+    summary:
+      "Security posture, access governance, and risk-informed practices aligned with Zero Trust and Least Privilege.",
     skills: [
-      "Microsoft Certified: Azure Administrator Associate (AZ-104)",
-      "Microsoft Azure",
-      "Microsoft 365",
-      "Intune",
-      "Identity"
+      "Security Policies & Standards",
+      "Risk Assessments & Remediation",
+      "Access Reviews & Governance",
+      "Zero Trust & Least Privilege",
+      "Compliance Readiness",
+      "GitHub Access Governance"
     ]
   },
   {
-    title: "Infrastructure",
-    icon: "INF",
-    summary: "Core server and directory services that keep business systems available.",
-    skills: ["Windows Server", "Active Directory", "DNS / DHCP", "Virtualization", "Backup"]
+    title: "Identity and Cloud Security",
+    icon: "iam",
+    code: "IAM",
+    maturity: "Current Focus",
+    summary:
+      "Cloud identity and resource security administration across Microsoft Azure and Microsoft Entra ID.",
+    skills: [
+      "Microsoft Azure (AZ-104)",
+      "Microsoft Entra ID",
+      "Azure RBAC & Key Vault",
+      "MFA, SSO & App Registrations",
+      "Enterprise Apps & Service Principals",
+      "Conditional & Privileged Access initiatives"
+    ]
   },
   {
-    title: "Networking",
-    icon: "NET",
-    summary: "Structured troubleshooting across connectivity, segmentation, and access paths.",
-    skills: ["Network & Systems Support", "VPN", "Routing", "Switching", "Connectivity"]
+    title: "Microsoft 365 and Platform Governance",
+    icon: "m365",
+    code: "M36",
+    maturity: "Current Focus",
+    summary:
+      "Permissions, information governance, and structured administration across Microsoft 365 workloads.",
+    skills: [
+      "SharePoint Online Governance",
+      "Exchange Online & Teams",
+      "Power Apps & Power Automate",
+      "Dataverse Governance",
+      "Role & Permission Reviews",
+      "Administrative Documentation"
+    ]
   },
   {
-    title: "Operations",
-    icon: "OPS",
-    summary: "Service-focused habits for IT support, incidents, users, monitoring, and handoffs.",
-    skills: ["IT Support", "Troubleshooting", "Documentation", "End User Support", "Secure Configuration"]
+    title: "Enterprise Infrastructure and Networking",
+    icon: "inf",
+    code: "INF",
+    maturity: "Core Expertise",
+    summary:
+      "Over a decade of foundational experience keeping enterprise servers, directories, and networks resilient.",
+    skills: [
+      "Windows Server & Active Directory",
+      "DNS, DHCP & Core Services",
+      "VPN, Routing & Switching",
+      "Virtualization & Backup",
+      "PRTG Monitoring & Alerting",
+      "Multi-Site IT Operations"
+    ]
   },
   {
-    title: "Automation",
-    icon: "PS",
-    summary: "Lightweight automation and reporting for repeatable support workflows.",
-    skills: ["PowerShell Automation", "Microsoft Graph", "GitHub Actions", "Reporting"]
+    title: "Security and IT Automation",
+    icon: "aut",
+    code: "AUT",
+    maturity: "Core Expertise",
+    summary:
+      "Repeatable PowerShell reporting, Graph API workflows, and secure deployment practices for web systems.",
+    skills: [
+      "PowerShell & Graph API",
+      "Microsoft Graph & PnP PowerShell",
+      "GitHub Actions & Version Control",
+      "Read-Only Audit Reporting",
+      "Next.js, Vercel & Supabase",
+      "Freshservice, Jira & ServiceNow familiarity"
+    ]
   },
   {
-    title: "Web Systems Projects",
-    icon: "WEB",
-    summary: "Practical portal and deployment support where IT operations, documentation, and secure workflows matter.",
-    skills: ["Next.js", "Supabase", "Vercel", "GitHub", "Admin Workflow"]
+    title: "Endpoint Security and Management Initiatives",
+    icon: "end",
+    code: "END",
+    maturity: "Developing Initiatives",
+    summary:
+      "Supporting endpoint protection, device management, and baseline compliance across enterprise fleets.",
+    skills: [
+      "Microsoft Defender initiatives",
+      "Microsoft Intune",
+      "Apple Business Manager",
+      "MDM & Device Compliance",
+      "Endpoint Hardening Support",
+      "Operational Security Readiness"
+    ]
   }
 ];
 
-export const projects = [
+export type PortfolioProject = {
+  title: string;
+  date?: string;
+  associatedWith?: string;
+  status?: string;
+  purpose: string;
+  implementation: string;
+  impact: string;
+  tags: string[];
+  githubUrl?: string;
+  repoNote?: string;
+};
+
+export const projects: PortfolioProject[] = [
   {
-    title: "Secure Web Portal & Admin System",
-    date: "Feb 2026 - Present",
-    associatedWith: "University of Regina",
-    status: "In Progress",
-    description:
-      "Ongoing part-time web systems project supporting a secure public website and admin review portal for a University of Regina research group.",
+    title: "M365 Read-Only Audit Toolkit",
+    status: "Security & Governance",
+    purpose:
+      "Enable safe, read-only visibility into Microsoft 365 tenant posture for user inventory, sign-in methods, licensing, and directory role reviews.",
+    implementation:
+      "Built with PowerShell and Microsoft Graph using non-destructive read-only queries and structured exportable reporting.",
     impact:
-      "Supports consultation requests, application workflows, private document access, admin review steps, status updates, and secure deployment practices.",
-    contribution:
-      "Work includes translating stakeholder requirements into structured features and workflows, supporting Supabase configuration, Row Level Security validation, private storage setup, role-based admin controls, MFA-based access, Vercel deployment, testing, and technical documentation.",
-    tags: [
-      "Next.js",
-      "Supabase",
-      "Vercel",
-      "GitHub",
-      "Secure Configuration",
-      "Admin Workflow",
-      "Documentation"
-    ]
+      "Supports least-privilege and periodic access review workflows without modifying tenant configuration.",
+    tags: ["PowerShell", "Microsoft Graph", "Entra ID", "Governance"],
+    githubUrl: "https://github.com/AhmadNiknam"
   },
   {
     title: "Server Health Sentinel",
-    description:
-      "Hybrid server health check automation for on-prem and Azure environments using PowerShell. Provides readiness scoring, risk indicators, and HTML/CSV reporting.",
-    impact: "Improves visibility into server readiness, service risk, and maintenance priorities.",
-    tags: ["PowerShell", "Azure VM", "Windows Server"],
+    status: "Operational Resilience",
+    purpose:
+      "Standardize health and readiness checks across hybrid on-premises and Azure server environments.",
+    implementation:
+      "Automated PowerShell assessment script generating readiness scoring, risk indicators, and structured HTML/CSV reports.",
+    impact:
+      "Improves operational visibility into server readiness, service risk, and maintenance prioritization.",
+    tags: ["PowerShell", "Azure VM", "Windows Server", "Reporting"],
     githubUrl: "https://github.com/AhmadNiknam"
   },
   {
     title: "Hybrid Network Correlator",
-    description:
-      "Network incident correlation tool for Azure and on-prem systems with evidence-based ranking and alert workflows.",
-    impact: "Connects scattered troubleshooting signals into clearer incident evidence.",
-    tags: ["Azure Monitor", "PowerShell", "JSON"],
+    status: "Incident Visibility",
+    purpose:
+      "Consolidate fragmented network troubleshooting signals across Azure and on-premises infrastructure.",
+    implementation:
+      "PowerShell and JSON-based correlation utility featuring evidence-based ranking and structured alert workflows.",
+    impact:
+      "Connects scattered diagnostic signals into clearer, repeatable incident evidence for investigation.",
+    tags: ["Azure Monitor", "PowerShell", "JSON", "Networking"],
     githubUrl: "https://github.com/AhmadNiknam"
   },
   {
-    title: "M365 Read-Only Audit Toolkit",
-    description:
-      "Microsoft 365 reporting toolkit using Microsoft Graph for user inventory, sign-in methods, licenses, and directory roles.",
-    impact: "Helps administrators review tenant posture with read-only reporting and clear exports.",
-    tags: ["PowerShell", "Microsoft Graph"],
-    githubUrl: "https://github.com/AhmadNiknam"
+    title: "Research Group Web Systems Support",
+    date: "Feb 2026 – Present",
+    associatedWith: "University of Regina",
+    status: "Ongoing",
+    purpose:
+      "Support reliable publishing, form-based submissions, and administrative continuity for three University of Regina research groups.",
+    implementation:
+      "Ongoing website maintenance, web form development, GitHub and Vercel configuration, deployment troubleshooting, and continuity documentation.",
+    impact:
+      "Maintains organized, documented web delivery and dependable administrative workflows.",
+    tags: ["Next.js", "React", "GitHub", "Vercel", "Documentation"],
+    repoNote: "Institutional web systems — repository not public."
   }
 ];
 
 export const experienceItems = [
   {
-    role: "IT Systems & Project Coordinator",
+    role: "Information Security and IT Systems Administrator",
+    company: "ASI Engineering · Permanent Full-time",
+    location: "Regina, Saskatchewan, Canada · On-site",
+    period: "Nov 2026 – Present",
+    summary:
+      "Responsible for information security, IT systems administration, cloud security, and IT governance across ASI Engineering and ASI Software, with a focus on cybersecurity maturity, operational resilience, and secure enterprise infrastructure.",
+    highlights: [
+      "Support security policies, risk management, assessments, access reviews, remediation, compliance readiness, and organizational governance guided by Zero Trust and Least Privilege.",
+      "Administer Microsoft Azure, Microsoft Entra ID, Azure RBAC, Azure Key Vault, secrets management, and cloud resource security.",
+      "Manage identity and application access governance, including MFA, SSO, Enterprise Applications, App Registrations, Service Principals, and API permissions, and support privileged access, Conditional Access, and emergency access initiatives.",
+      "Support endpoint protection, threat prevention, and device security initiatives involving Microsoft Defender, Microsoft Intune, Apple Business Manager, MDM, and device compliance.",
+      "Administer Microsoft 365, including SharePoint Online, Exchange Online, Microsoft Teams, Power Apps, Power Automate, and Dataverse, with a focus on permissions, information governance, and business process automation.",
+      "Develop administrative automation and governance workflows using PowerShell, Microsoft Graph API, Microsoft Graph PowerShell, and PnP PowerShell.",
+      "Support GitHub authentication hardening, repository access governance, account security, and enterprise security assessments.",
+      "Support enterprise IT infrastructure, centralized governance platforms, approval workflows, and operational improvements, and collaborate with executive leadership on security strategy, governance frameworks, and cybersecurity roadmaps."
+    ]
+  },
+  {
+    role: "IT Systems Support Specialist",
     company: "University of Regina · Permanent Part-time",
     location: "Regina, Saskatchewan, Canada · Hybrid",
     period: "Feb 2026 – Present",
     summary:
-      "Support planning, testing, and deployment of a secure web portal and related administrative systems, helping bridge technical and non-technical stakeholders throughout the project lifecycle.",
+      "Support web systems, forms, deployment workflows, and technical coordination for University of Regina research group websites and related administrative processes.",
     highlights: [
-      "Coordinate user access, role-based permissions, and MFA practices; validate admin workflows to ensure systems behave correctly before release.",
-      "Troubleshoot configuration and deployment issues across GitHub, Vercel, and Supabase; document findings clearly so the next person can pick up where the work left off.",
-      "Maintain thorough documentation, including system setup notes, testing procedures, issue logs, and support guides to keep the team aligned and reduce repeated questions.",
-      "Support communication between technical and non-technical stakeholders by translating project needs into clear tasks, workflows, and follow-up actions."
+      "Designed and maintained websites for three University of Regina research groups.",
+      "Developed web forms for user submissions and administrative workflows.",
+      "Configured and maintained web system components using GitHub and Vercel.",
+      "Documented technical steps, updates, and workflow notes for continuity."
     ]
   },
   {
-    role: "IT Support Trainee",
-    company: "Saskatchewan Polytechnic",
-    location: "Regina, Saskatchewan, Canada",
-    period: "2025 - 2026",
+    role: "IT Support Trainee – Career Enhancement Program",
+    company: "Saskatchewan Polytechnic · Contract Full-time",
+    location: "Regina, Saskatchewan, Canada · On-site",
+    period: "Sep 2025 – Feb 2026",
     summary:
-      "Focused on Canadian workplace readiness, Microsoft 365, support operations, and communication.",
+      "Full-time professional training program focused on job-ready IT support skills, workplace communication, Microsoft 365, and support operations in Canada.",
     highlights: [
-      "Built local workplace familiarity for IT service, documentation, and team communication.",
-      "Strengthened support practices aligned with Canadian business environments."
+      "Practiced IT support fundamentals including troubleshooting, ticket handling, and end-user support.",
+      "Worked with Microsoft 365 applications such as Outlook, Teams, and OneDrive in workplace contexts.",
+      "Strengthened customer service, communication, and handling of end-user requests.",
+      "Developed documentation, reporting, job search, and interview preparation skills for IT roles."
     ]
   },
   {
     role: "Remote IT Support Technician",
-    company: "Arain Fars Company",
-    location: "Remote",
-    period: "2023 - 2025",
+    company: "Arain Fars Company · On-Call",
+    location: "Iran · Remote",
+    period: "Jan 2023 – Nov 2025",
     summary:
-      "Provided remote support for Windows Server environments and core infrastructure services.",
+      "Provided remote IT support for Windows Server environments, user access, connectivity, printers, workstations, and core infrastructure services.",
     highlights: [
-      "Troubleshot server, user access, connectivity, and service availability issues remotely.",
+      "Supported Windows Server environments, user account management, and connectivity remotely.",
+      "Troubleshot workstation, printer, and network issues using remote tools and phone support.",
+      "Monitored system health with PRTG, addressed alerts, and supported service availability.",
       "Documented support activity and escalated infrastructure issues with clear context."
     ]
   },
   {
-    role: "IT Support & Systems Administrator",
-    company: "Iranian Blood Transfusion Organization",
-    location: "Multi-branch environment",
-    period: "2015 - 2022",
+    role: "IT Support Specialist – Systems & Network Support",
+    company: "Iranian Blood Transfusion Organization · Permanent Full-time",
+    location: "Shiraz, Fars Province, Iran",
+    period: "Nov 2015 – Dec 2022",
     summary:
-      "Supported 500+ users across multiple branches. Managed Windows Server, Active Directory, VPN, DNS, DHCP, Microsoft 365, monitoring, and user support.",
+      "Delivered comprehensive technical support for users, branches, Windows infrastructure, network connectivity, and operational IT services.",
     highlights: [
-      "Maintained user accounts, core network services, and Windows infrastructure operations.",
-      "Supported operational continuity through monitoring, troubleshooting, and documentation."
+      "Delivered technical support for 500+ users across multiple locations.",
+      "Troubleshot LAN, Wi-Fi, VPN, DNS, and DHCP issues; conducted field network tasks.",
+      "Supported Windows Server tasks, user access, file services, monitoring, and operational continuity."
     ]
   },
   {
-    role: "Earlier IT Infrastructure & Network Support Experience",
-    company: "Earlier IT Roles",
-    location: "Iran",
-    period: "Before 2015",
+    role: "Information Technology Support Specialist",
+    company: "Iranian Blood Transfusion Organization · Contract Full-time",
+    location: "Shiraz County, Fars Province, Iran",
+    period: "Jan 2013 – Nov 2015",
     summary:
-      "Built foundational hands-on experience across Windows Server environments, networking, virtualization, backup operations, user support, and multi-site infrastructure support.",
+      "Provided front-line IT support for Windows systems, printers, software applications, and user access requests.",
     highlights: [
-      "Supported server, network, and branch infrastructure operations across multi-site environments.",
-      "Worked with Windows Server, Active Directory, Cisco networking equipment, VMware, backup systems, and core infrastructure services.",
-      "Developed practical troubleshooting, documentation, and operational support experience before later systems administration roles."
+      "Delivered front-line IT support for Windows systems, printers, and software applications.",
+      "Assisted users through in-person, phone, and remote support to reduce downtime.",
+      "Managed basic Active Directory tasks and documented recurring support steps."
+    ]
+  },
+  {
+    role: "Junior IT Support Assistant",
+    company: "Iranian Blood Transfusion Organization · Contract Full-time",
+    location: "Iran",
+    period: "Jan 2012 – Jan 2013",
+    summary:
+      "Supported senior IT staff with basic desktop support, equipment checks, documentation, and routine troubleshooting.",
+    highlights: [
+      "Assisted senior IT staff with desktop setups and basic hardware troubleshooting.",
+      "Conducted equipment checks, workstation preparation, and cabling documentation.",
+      "Provided routine support for computer, printer, and software issues."
     ]
   }
 ];
 
+/**
+ * Preserved (unmounted) data for the legacy WebDesignServices component and /samples/* demos.
+ * Not rendered on the public homepage.
+ */
+export const serviceAudiences = [
+  {
+    title: "IT Professionals",
+    description:
+      "Technical profile, certifications, projects, GitHub or LinkedIn links, and contact information.",
+    actionLabel: "View IT Demo",
+    href: "/samples/it-professional-portfolio"
+  },
+  {
+    title: "Students & Researchers",
+    description:
+      "Education, research work, publications, academic projects, thesis topic, and professional contact details.",
+    actionLabel: "View Researcher Demo",
+    href: "/samples/graduate-researcher-portfolio"
+  },
+  {
+    title: "Job Seekers & Newcomers",
+    description:
+      "Canadian-style professional summary, transferable skills, selected experience, projects, and LinkedIn connection.",
+    actionLabel: "View Career Demo",
+    href: "/samples/newcomer-career-portfolio"
+  },
+  {
+    title: "Project Managers & Consultants",
+    description:
+      "Services, certifications, case studies, tools, project outcomes, and inquiry call to action.",
+    actionLabel: "View Consultant Demo",
+    href: "/samples/project-manager-consultant-portfolio"
+  }
+] as const;
+
+export const serviceProcessSteps = [
+  {
+    title: "Discovery",
+    description:
+      "Understand goals, audience, background, and the right structure for the portfolio website."
+  },
+  {
+    title: "Content Structure",
+    description:
+      "Organize core sections such as About, Skills, Projects, Services, Experience, and Contact."
+  },
+  {
+    title: "Design & Build",
+    description:
+      "Build a clean, responsive, accessible site with understated visual polish and strong performance."
+  },
+  {
+    title: "Review & Publish",
+    description:
+      "Test across screen sizes, review copy accuracy, and prepare deployment and LinkedIn sharing."
+  }
+] as const;

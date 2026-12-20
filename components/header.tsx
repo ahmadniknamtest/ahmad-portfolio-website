@@ -9,7 +9,7 @@ export function Header() {
 
   const updateActiveSection = useCallback(() => {
     const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
-    const activationPoint = headerHeight + 32;
+    const activationPoint = headerHeight + 36;
     const scrollBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
 
     if (scrollBottom) {
@@ -46,32 +46,44 @@ export function Header() {
   }, [updateActiveSection]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/50 bg-white/[0.72] shadow-[var(--ds-shadow-header)] backdrop-blur-xl backdrop-saturate-150">
+    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#0b1120]/[0.94] shadow-[var(--ds-shadow-header)] backdrop-blur-xl backdrop-saturate-150">
       <nav
-        className="mx-auto flex max-w-[88rem] flex-col gap-4 px-5 py-4 sm:px-8 md:flex-row md:items-center md:justify-between xl:px-12"
+        className="mx-auto flex max-w-[88rem] flex-col gap-2.5 px-5 py-3 sm:px-8 md:flex-row md:items-center md:justify-between xl:px-12"
         aria-label="Primary navigation"
       >
         <a
           href="#hero"
-          className="text-[0.8125rem] font-bold uppercase tracking-[0.22em] text-[var(--ds-color-heading)] transition hover:text-slate-700"
+          className="inline-flex w-fit items-center gap-2.5 rounded-lg text-[0.8rem] font-semibold uppercase tracking-[0.2em] text-[#f1f5f9] transition hover:text-[#65bfaf] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#65bfaf] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1120]"
         >
-          AHMAD NIKNAM
+          <span
+            className="flex h-7 w-7 items-center justify-center rounded-md border border-[#65bfaf]/35 bg-[#151e2d] font-mono text-[0.68rem] font-semibold tracking-tight text-[#65bfaf]"
+            aria-hidden="true"
+          >
+            AN
+          </span>
+          <span>Ahmad Niknam</span>
         </a>
-        <div className="flex w-full items-center gap-1 overflow-x-auto rounded-full border border-white/70 bg-white/45 p-1 shadow-[var(--ds-shadow-nav-shell)] backdrop-blur-xl backdrop-saturate-150 md:w-auto md:overflow-visible md:gap-0.5 md:pr-1 md:pl-1">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={() => setActiveSection(item.href.replace("#", ""))}
-              className={`shrink-0 rounded-full px-3 py-2 text-sm font-semibold transition md:px-3.5 ${
-                activeSection === item.href.replace("#", "")
-                  ? "bg-gradient-to-b from-teal-50/98 to-cyan-50/88 text-teal-950 shadow-[var(--ds-shadow-nav-active)]"
-                  : "text-[var(--ds-color-muted)] hover:bg-white/55 hover:text-[var(--ds-color-heading)]"
-              }`}
-            >
-              {item.label}
-            </a>
-          ))}
+
+        <div className="flex w-full items-center gap-1 overflow-x-auto rounded-lg border border-white/[0.08] bg-[#151e2d]/90 p-1 md:w-auto md:overflow-visible md:gap-0.5">
+          {navItems.map((item) => {
+            const id = item.href.replace("#", "");
+            const isActive = activeSection === id;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "location" : undefined}
+                onClick={() => setActiveSection(id)}
+                className={`shrink-0 rounded-md px-3 py-1.5 text-[0.8125rem] font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#65bfaf] md:px-3.5 ${
+                  isActive
+                    ? "bg-[#263548] text-[#65bfaf] shadow-[inset_0_0_0_1px_rgba(101,191,175,0.28)]"
+                    : "text-[#cbd5e1] hover:bg-white/[0.06] hover:text-[#f1f5f9]"
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </div>
       </nav>
     </header>

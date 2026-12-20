@@ -17,6 +17,9 @@ pnpm-debug.log*
 # local env files
 .env*
 
+# TypeScript build cache
+*.tsbuildinfo
+
 # system
 .DS_Store
 Thumbs.db

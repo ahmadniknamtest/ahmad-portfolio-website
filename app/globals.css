@@ -1,41 +1,70 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Phase 5 Enterprise Cybersecurity Palette */
+  --color-navy-950: #0b1120;         /* Deep Navy */
+  --color-graphite-900: #151e2d;     /* Graphite */
+  --color-steel-800: #263548;        /* Steel Blue */
+  --color-steel-700: #33475f;        /* Steel Blue hover */
+
+  --color-soft-white: #f1f5f9;       /* Soft White surface */
+  --color-surface-card: #ffffff;
+  --color-surface-inset: #f8fafc;
+  --color-border-light: #d8e0ea;
+
+  /* Contrast-Validated Accents */
+  --color-security-teal: #65bfaf;      /* 8.63:1 AAA on #0B1120, 7.67:1 AAA on #151E2D */
+  --color-security-teal-hover: #7bcbbc;
+  --color-security-teal-text: #256e64; /* 5.49:1 AA on #F1F5F9, 6.01:1 AA on #FFFFFF */
+  --color-security-teal-deep: #1e5c54; /* 6.84:1 AA on #F1F5F9 */
+}
+
 :root {
   color-scheme: light;
-  /* Page + type — aligned with Hero */
-  --background: #f4f6f9;
-  --foreground: #0f172a;
-  --ds-color-heading: #1a2332;
-  /* Body / supporting copy — gray-blue aligned with Hero paragraphs */
-  --ds-color-muted: #475569;
-  --ds-color-surface-dark: #0f1722;
-  --ds-cta-primary: #1e2a3b;
-  --ds-cta-primary-hover: #243449;
-  --ds-ring-offset: #f4f6f9;
 
-  --ds-radius-card: 1.5rem;
-  --ds-radius-hero-frame: 1.85rem;
+  /* Surfaces & Ink */
+  --background: #f1f5f9;
+  --foreground: #0b1120;
+  --ds-color-heading: #0b1120;          /* 17.19:1 AAA on #F1F5F9 */
+  --ds-color-heading-secondary: #151e2d;/* 15.27:1 AAA on #F1F5F9 */
+  --ds-color-muted: #475569;            /* 6.92:1 AA on #F1F5F9 */
+  --ds-color-subtle: #64748b;           /* Borders, icons & large labels */
+  --ds-color-border: #d8e0ea;
+  --ds-color-surface-alt: #ffffff;
+  --ds-color-surface-inset: #f1f5f9;
 
-  /* Shadows — soft, low-opacity slate bases + subtle aqua/teal accents where emphasis matters */
-  --ds-shadow-eyebrow: 0 1px 0 rgb(255 255 255 / 0.85) inset, 0 6px 22px -14px rgb(15 23 42 / 0.1);
-  --ds-shadow-chip: 0 4px 18px -12px rgb(15 23 42 / 0.12), 0 1px 0 rgb(255 255 255 / 0.85) inset;
-  --ds-shadow-card: 0 10px 34px -22px rgb(15 23 42 / 0.11), 0 4px 14px -8px rgb(15 23 42 / 0.055);
-  --ds-shadow-card-hover: 0 18px 46px -24px rgb(15 23 42 / 0.13), 0 8px 22px -12px rgb(15 23 42 / 0.075);
-  --ds-shadow-elevated: 0 20px 50px -28px rgb(15 23 42 / 0.14), 0 10px 26px -18px rgb(15 23 42 / 0.085);
-  --ds-shadow-elevated-hover: 0 26px 56px -26px rgb(15 23 42 / 0.16), 0 12px 30px -16px rgb(15 23 42 / 0.095);
-  --ds-shadow-secondary: 0 8px 26px -18px rgb(15 23 42 / 0.13);
-  --ds-shadow-primary: 0 12px 36px -12px rgb(34 211 238 / 0.38), 0 14px 38px -18px rgb(15 23 42 / 0.38);
-  --ds-shadow-primary-hover: 0 14px 40px -10px rgb(34 211 238 / 0.32);
-  --ds-shadow-icon: 0 10px 26px -16px rgb(15 23 42 / 0.18);
-  --ds-shadow-timeline: 0 8px 22px -12px rgb(15 118 110 / 0.18);
-  --ds-shadow-dark-panel: 0 26px 58px -30px rgb(15 23 42 / 0.38), 0 12px 36px -20px rgb(34 211 238 / 0.08);
-  --ds-shadow-light-pill: 0 12px 32px -16px rgb(15 23 42 / 0.26);
-  /* Shell chrome — aligns header/nav with section surfaces */
-  --ds-shadow-header: 0 8px 30px -18px rgb(15 23 42 / 0.09);
-  --ds-shadow-nav-shell: 0 10px 32px -20px rgb(15 23 42 / 0.11), inset 0 1px 0 rgb(255 255 255 / 0.72);
-  --ds-shadow-nav-active: 0 0 0 1px rgb(45 212 191 / 0.28), 0 6px 22px -14px rgb(15 23 42 / 0.07);
+  /* Dark Surfaces */
+  --ds-color-navy: #0b1120;
+  --ds-color-graphite: #151e2d;
+  --ds-color-steel: #263548;
+  --ds-color-steel-hover: #33475f;
+  --ds-cta-primary: #151e2d;
+  --ds-cta-primary-hover: #263548;
+  --ds-ring-offset: #f1f5f9;
 
-  --section-scroll-offset: 144px;
+  /* Architectural Geometry */
+  --ds-radius-card: 1.125rem;
+  --ds-radius-frame: 1.25rem;
+
+  /* Restrained Enterprise Elevation */
+  --ds-shadow-eyebrow: 0 1px 2px rgb(11 17 32 / 0.04);
+  --ds-shadow-chip: 0 1px 3px rgb(11 17 32 / 0.05);
+  --ds-shadow-card: 0 4px 18px -12px rgb(11 17 32 / 0.1), 0 1px 3px rgb(11 17 32 / 0.04);
+  --ds-shadow-card-hover: 0 14px 32px -18px rgb(11 17 32 / 0.16), 0 4px 12px -6px rgb(11 17 32 / 0.06);
+  --ds-shadow-elevated: 0 14px 36px -22px rgb(11 17 32 / 0.14), 0 4px 14px -8px rgb(11 17 32 / 0.06);
+  --ds-shadow-elevated-hover: 0 20px 42px -22px rgb(11 17 32 / 0.18), 0 6px 18px -8px rgb(11 17 32 / 0.08);
+  --ds-shadow-secondary: 0 2px 8px -4px rgb(11 17 32 / 0.1);
+  --ds-shadow-primary: 0 8px 20px -12px rgb(11 17 32 / 0.42);
+  --ds-shadow-primary-hover: 0 12px 24px -12px rgb(11 17 32 / 0.48);
+  --ds-shadow-icon: 0 6px 16px -10px rgb(11 17 32 / 0.35);
+  --ds-shadow-timeline: 0 4px 12px -8px rgb(37 110 100 / 0.36);
+  --ds-shadow-dark-panel: 0 22px 48px -26px rgb(11 17 32 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08) inset;
+  --ds-shadow-header: 0 8px 24px -18px rgb(0 0 0 / 0.6);
+
+  --section-scroll-offset: 128px;
 }
 
 * {
@@ -48,27 +77,23 @@ html {
 
 @media (min-width: 768px) {
   :root {
-    --section-scroll-offset: 92px;
+    --section-scroll-offset: 78px;
   }
 }
 
 body {
   margin: 0;
-  background:
-    radial-gradient(circle at top left, rgba(45, 212, 191, 0.06), transparent 26rem),
-    radial-gradient(circle at 85% 25%, rgba(125, 211, 252, 0.07), transparent 24rem),
-    linear-gradient(180deg, rgb(255 255 255 / 0.72) 0%, var(--background) 18rem, var(--background)),
-    var(--background);
+  background-color: var(--background);
   color: var(--foreground);
   font-family:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: #bae6fd;
-  color: #0f172a;
+  background: #cde9e3;
+  color: #0b1120;
 }
 
 a,
@@ -76,29 +101,37 @@ button {
   text-underline-offset: 0.18em;
 }
 
+/* Subtle architectural coordinate grid for dark hero */
+.hero-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgb(148 163 184 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 163 184 / 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
 .animate-rise {
-  animation: rise-in 700ms ease-out both;
+  animation: rise-in 600ms ease-out both;
 }
 
 .animate-float-in {
-  animation: float-in 850ms 120ms ease-out both;
+  animation: float-in 700ms 90ms ease-out both;
 }
 
 .reveal {
-  animation: reveal-up 700ms ease-out both;
+  animation: reveal-up 600ms ease-out both;
 }
 
 @supports (animation-timeline: view()) {
   .reveal {
     animation-timeline: view();
-    animation-range: entry 0% cover 28%;
+    animation-range: entry 0% entry 85%;
   }
 }
 
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -109,7 +142,7 @@ button {
 @keyframes float-in {
   from {
     opacity: 0;
-    transform: translateY(22px) scale(0.98);
+    transform: translateY(14px) scale(0.99);
   }
   to {
     opacity: 1;
@@ -120,7 +153,7 @@ button {
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -134,68 +167,7 @@ button {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(5px);
-  }
-}
-
-@keyframes hero-profile-light-bar-rise {
-  0%,
-  100% {
-    transform: translateY(30%) scaleY(0.86);
-    opacity: 0.3;
-  }
-  50% {
-    transform: translateY(-28%) scaleY(1.04);
-    opacity: 0.46;
-  }
-}
-
-.hero-profile-light-bar {
-  position: absolute;
-  top: 50%;
-  width: 3px;
-  height: 44%;
-  border-radius: 9999px;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgb(45 212 191 / 0.22) 16%,
-    rgb(94 234 212 / 0.42) 50%,
-    rgb(45 212 191 / 0.22) 84%,
-    transparent 100%
-  );
-  box-shadow:
-    0 0 6px rgb(45 212 191 / 0.18),
-    0 0 16px rgb(45 212 191 / 0.1);
-  filter: blur(0.35px);
-  opacity: 0.38;
-  transform: translateY(-50%);
-  will-change: transform, opacity;
-}
-
-.hero-profile-light-bar--left {
-  left: 0.625rem;
-}
-
-.hero-profile-light-bar--right {
-  right: 0.625rem;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-profile-light-bar--left {
-    animation: hero-profile-light-bar-rise 5.5s ease-in-out infinite;
-  }
-
-  .hero-profile-light-bar--right {
-    animation: hero-profile-light-bar-rise 6.25s ease-in-out infinite;
-    animation-delay: -1.4s;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-profile-light-bar {
-    transform: translateY(-50%);
-    opacity: 0.34;
+    transform: translateY(4px);
   }
 }
 
