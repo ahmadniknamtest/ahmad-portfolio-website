@@ -85,7 +85,7 @@ export function Projects() {
                   rel="noopener noreferrer"
                   className={ds.btnPrimary}
                 >
-                  View Repository on GitHub
+                  View GitHub Profile
                   <span aria-hidden="true" className="ml-1.5 font-normal">
                     →
                   </span>
